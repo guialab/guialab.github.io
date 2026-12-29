@@ -180,8 +180,8 @@ footer img:not(.foto){width:min(300px,70vw)}
 .toi .btn.sec{background:#ffffff12;color:#f4e7cc;border:1px solid #ffffff2e;box-shadow:none}
 .caixa{position:relative;text-align:center;isolation:isolate}
 .caixa:before{content:"";position:absolute;inset:6% 4%;z-index:-1;background:radial-gradient(closest-side,#f7bc2a33,#d9860f14 55%,transparent);animation:pulso 4.2s ease-in-out infinite alternate}
-.caixa:after{content:"";position:absolute;left:22%;right:22%;bottom:-2%;height:9%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#000d,transparent);animation:sombra 3.2s ease-in-out infinite alternate}
-.caixa img{width:min(220px,58vw);height:auto;display:inline-block;animation:boia 3.2s ease-in-out infinite alternate}
+.caixa .chao{position:absolute;left:24%;right:24%;bottom:-3%;height:9%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#000d,transparent)}
+.caixa canvas{width:min(220px,58vw);height:auto;aspect-ratio:440/383;display:inline-block;will-change:transform}
 @keyframes boia{from{transform:translateY(3px)}to{transform:translateY(-6px)}}
 @keyframes sombra{from{transform:scale(1)}to{transform:scale(.8);opacity:.6}}
 @keyframes pulso{to{transform:scale(1.06);opacity:.75}}
@@ -244,7 +244,7 @@ Visual: personagem com moletom preto, estilo sticker/grafite; cores azul-marinho
 Nunca copie roteiro, personagem ou vídeo de outro canal.
 </pre></details></div></section>
 <section id="toi" class="toi">
-<div class="toihero rv"><div class="caixa"><img src="toi-caixa.webp" width="440" height="383" loading="lazy" alt="Caixa 3D TOI Style girando"></div>
+<div class="toihero rv"><div class="caixa"><canvas width="440" height="383" role="img" aria-label="Caixa 3D TOI Style flutuando"></canvas><span class="chao"></span></div>
 <div><h2>Skill TOI Style</h2><p>Vídeos com personagens 2D dentro de cenários 3D, tudo feito por código. Vem com biblioteca de personagens, bichos, 159 objetos 3D e um curta de exemplo.</p>
 <div class="row"><a class="btn" href="https://github.com/guialab/toi-style/archive/refs/heads/main.zip">Baixar o ZIP</a><a class="btn sec" href="https://github.com/guialab/toi-style" target="_blank" rel="noopener">Ver no GitHub</a></div></div></div>
 
@@ -313,4 +313,12 @@ $$('.copy').forEach(b=>b.onclick=()=>{
  const fail=()=>{getSelection().selectAllChildren(pre);ok('Selecionado, copie')};
  navigator.clipboard?navigator.clipboard.writeText(pre.textContent).then(()=>ok('Copiado!'),fail):fail()});
 $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#skilltxt').textContent],{type:'text/markdown'}));a.download='SKILL.md';a.click()};
-</script></body></html>
+</script><script>(function(){var cx=document.querySelector('.caixa'),c=cx.querySelector('canvas'),g=c.getContext('2d'),s=cx.querySelector('.chao'),
+f=new Image(),vis=true,ult=-1,T=7000;f.src='toi-folha.webp';
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cx);
+function q(t){requestAnimationFrame(q);if(!vis||!f.complete||!f.naturalWidth)return;
+var a=t/T*2*Math.PI,l=Math.sin(a),n=Math.round(29.5+29.5*l),y=Math.sin(a*2)*6;
+if(n!==ult){ult=n;g.clearRect(0,0,440,383);g.drawImage(f,n%10*440,Math.floor(n/10)*383,440,383,0,0,440,383)}
+c.style.transform='translate3d('+(l*18)+'px,'+y+'px,0) rotate('+(l*2.5)+'deg)';
+s.style.transform='translateX('+(l*18)+'px) scale('+(1+y/60)+')'}
+requestAnimationFrame(q)})()</script></body></html>
