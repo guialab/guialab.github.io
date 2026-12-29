@@ -322,9 +322,10 @@ $('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 </script><script>(function(){var cx=document.querySelector('.caixa'),c=cx.querySelector('canvas'),g=c.getContext('2d'),s=cx.querySelector('.chao'),
 f=new Image(),vis=true,ult=-1,T=7000;f.src='toi-folha.webp';
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cx);
+function d(k,o){g.globalAlpha=o;g.drawImage(f,k%10*440,Math.floor(k/10)*383,440,383,0,0,440,383)}
 function q(t){requestAnimationFrame(q);if(!vis||!f.complete||!f.naturalWidth)return;
-var a=t/T*2*Math.PI,l=Math.sin(a),n=Math.round(29.5+29.5*l),y=Math.sin(a*2)*6;
-if(n!==ult){ult=n;g.clearRect(0,0,440,383);g.drawImage(f,n%10*440,Math.floor(n/10)*383,440,383,0,0,440,383)}
-c.style.transform='translate3d('+(l*18)+'px,'+y+'px,0) rotate('+(l*2.5)+'deg)';
-s.style.transform='translateX('+(l*18)+'px) scale('+(1+y/60)+')'}
+var a=t/T*2*Math.PI,l=Math.sin(a),n=29.5+13*l,y=Math.sin(a*2)*5;
+if(Math.abs(n-ult)>.02){ult=n;var i=Math.floor(n),m=n-i;g.clearRect(0,0,440,383);g.globalCompositeOperation='lighter';d(i,1-m);d(i+1,m);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+c.style.transform='translate3d('+(l*9)+'px,'+y+'px,0) rotate('+(l*1.2)+'deg)';
+s.style.transform='translateX('+(l*9)+'px) scale('+(1+y/60)+')'}
 requestAnimationFrame(q)})()</script></body></html>
